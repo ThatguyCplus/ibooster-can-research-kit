@@ -19,7 +19,7 @@ CAN research + bench-control experiments for Bosch iBooster Gen2 (notes, logs, c
 
 ### ✅ Main Implementation: `Disablewhendriverpress/Disableondriveinput/Disableondriveinput.ino`
 
-A complete, production-ready Arduino sketch for bench control of a Bosch iBooster Gen2 over CAN. This is the **primary working code** with extensive safety features.
+An experimental, bench-only Arduino sketch for controlling a Bosch iBooster Gen2 over CAN. This is the main sketch in the repo. It includes several software checks, but **it is not production-ready, has not been safety-validated and must not be used in a vehicle.**
 
 #### Core Features
 
@@ -31,7 +31,7 @@ A complete, production-ready Arduino sketch for bench control of a Bosch iBooste
   - Automatically inhibits control when bus goes dead
   - Continues sending minimal keep-alive frames even when bus is dead
 
-**Safety Systems**
+**Software Checks** (not a certified safety system)
 - **Driver Brake Detection**: Decodes `driver_brake_apply` from `0x39D` and automatically inhibits control when driver applies brakes
 - **Rod Position Feedback**: Extracts 12-bit rod position from `0x39D` and converts to millimeters (0mm to 16.4mm)
 - **End Stop Protection**: Hard limits at 0mm (minimum) and 16.4mm (maximum) to prevent commanding beyond physical limits
@@ -97,8 +97,7 @@ A complete, production-ready Arduino sketch for bench control of a Bosch iBooste
 ### 📁 Additional Files
 
 **Reference Materials**
-- `NotMadebyMebutwerereallyhelpfultoolsinoneplace/ibooster_gen_2_tesla_model_3_right_hand_drive (1).dbc` - DBC file for reference (not used directly in code)
-- `NotMadebyMebutwerereallyhelpfultoolsinoneplace/ibooster EXTERNAL_BRAKE_REQUEST.csv` - Reference CSV for CAN message structure
+- Linked, not copied: the iBooster DBC file and a CAN capture made by others. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 **Legacy/Proof-of-Concept** (Not Recommended)
 - `Disablewhendriverpress/DONOTUSEcrudeproofofconcept/CrudeControlNOSAFTEYJoystickModel.ino` - Early proof-of-concept without safety features
@@ -123,7 +122,7 @@ A complete, production-ready Arduino sketch for bench control of a Bosch iBooste
 
 1. **Install Dependencies**
    - Arduino IDE or PlatformIO
-   - `mcp2515` library (standard Arduino library)
+   - `mcp2515` library by autowp: https://github.com/autowp/arduino-mcp2515
    - Standard libraries: `SPI`, `string.h`, `stdlib.h`
    - Optional: `EEPROM.h` (only if `ENABLE_CALIBRATION` is defined)
 
@@ -166,9 +165,9 @@ A complete, production-ready Arduino sketch for bench control of a Bosch iBooste
 
 ---
 
-## Safety Features
+## Software Checks
 
-This implementation includes multiple layers of safety:
+The sketch includes these checks. They run on one Arduino with no independent backup, so do not rely on them to prevent injury:
 
 1. **Bus Watchdog**: Stops control if CAN bus goes silent
 2. **Driver Brake Detection**: Automatically inhibits control when driver applies brakes
@@ -213,13 +212,13 @@ This implementation includes multiple layers of safety:
 
 ## What This Repository Is *Not*
 
-- Not an OEM DBC file (reference DBC included but not used directly)
+- Not an OEM DBC file (a community DBC is linked, not included)
 - Not a complete reverse-engineering of every iBooster signal
 - Not a production brake controller
 - Not a "plug-and-play" automotive braking solution
 - Not validated for use on public roads
 
-This is **research + experimentation**, written to be readable, verifiable, and safe for bench use.
+This is **research + experimentation**, written to be readable and verifiable, for bench use only.
 
 ---
 
@@ -240,8 +239,8 @@ If you contributed ideas or code, open an issue/PR and I'll add you to acknowled
 
 ## License
 
-This repo uses a copyleft license so improvements remain open.  
-See `LICENSE` for details.
+The original work in this repo is licensed under GPL-3.0 so improvements remain open. See [LICENSE](LICENSE).  
+Third-party material, names and trademarks are not covered; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
